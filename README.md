@@ -20,3 +20,10 @@ GitHub Pages publishes the app from the repository root. Open index.html locally
 The SwiftUI target loads the HTTPS web game. To archive for the App Store, use Xcode on a Mac, select the correct Apple Developer team, and sign with the app's distribution profile. A GitHub Actions test IPA is unsigned and cannot be submitted.
 
 The wrapper still needs a real-device review and App Store minimum-functionality assessment before submission.
+
+
+### Unsigned build check
+
+Open [Build unsigned iOS test IPA](https://github.com/marksheininwork-netizen/noillirk-app/actions/workflows/ios-build.yml) with GitHub access to the repository. Select **Run workflow** and choose the branch to test. Open the completed run and download `Noillirk-unsigned-device-IPA` from Artifacts. Check that the ZIP contains `Noillirk-UNSIGNED-NOT-FOR-APP-STORE.ipa`. This checks packaging only; the package cannot be installed on an iPhone or submitted as-is. This workflow does not require Apple signing credentials and does not publish anything.
+
+`SWIFT_VERSION` selects a language mode, not a toolchain release. The generated project uses Swift 5 language mode (`5.0`) with the Swift compiler installed by Xcode.
