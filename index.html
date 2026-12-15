@@ -1,34 +1,26 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f7fc"><meta name="description" content="Seven-question general trivia rounds with category packs and personal stats.">
-<title>Noillirk — Quick trivia, seven questions</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<style>
-:root{color-scheme:light;--ink:#18243c;--muted:#66738c;--paper:#f5f7fc;--card:#fff;--line:#e3e8f1;--teal:#087f78;--soft:#e3f5f1;--gold:#db9b2d;--red:#b33b50}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-button,input,select{font:inherit}button{cursor:pointer;color:inherit}.shell{width:min(880px,100%);margin:auto;padding:22px 20px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.04em}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:var(--teal);color:white}.chip{background:var(--soft);color:var(--teal);padding:7px 11px;border-radius:999px;font-size:13px;font-weight:750}
-.screen{display:none}.screen.active{display:block}.hero{background:linear-gradient(140deg,#e3f5f1,#eef4ff);border:1px solid #dce9e8;border-radius:24px;padding:clamp(24px,6vw,46px);margin-bottom:17px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--teal)}h1{font-size:clamp(32px,6vw,54px);line-height:1.06;letter-spacing:-.05em;margin:12px 0}h2{font-size:24px;letter-spacing:-.03em;margin:0 0 12px}h3{margin:0 0 8px}.muted{color:var(--muted)}.hero p{max-width:540px;color:#53627b}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 15px;font-weight:750}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;margin:13px 0}.stat{font-size:30px;font-weight:850;letter-spacing:-.04em}.field{display:grid;gap:6px;margin:13px 0}.field label{font-weight:750;font-size:13px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:white;padding:11px;color:var(--ink)}.game-head{display:flex;justify-content:space-between;align-items:center;margin:12px 0}.timer{font-size:18px;font-weight:850;color:var(--teal)}.timer.low{color:var(--red)}.bar{height:8px;background:#e8edf4;border-radius:99px;overflow:hidden}.bar>span{display:block;height:100%;background:var(--teal);transition:width .2s}.question{font-size:clamp(21px,4vw,30px);font-weight:800;line-height:1.22;letter-spacing:-.03em;margin:23px 0}.answers{display:grid;gap:10px}.answer{width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-weight:650}.answer:hover:not(:disabled){border-color:var(--teal);background:#f6fffc}.answer.correct{border-color:#14936a;background:#e8f8f0}.answer.wrong{border-color:var(--red);background:#fff0f2}.feedback{min-height:25px;font-weight:750;margin:12px 0}.nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;gap:5px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#ffffffee;border-top:1px solid var(--line);backdrop-filter:blur(14px)}.nav button{border:0;background:transparent;border-radius:10px;padding:9px 12px;color:var(--muted);font-size:12px;font-weight:750}.nav button[aria-current=page]{background:var(--soft);color:var(--teal)}.links{display:flex;gap:15px;flex-wrap:wrap}.links a{color:var(--teal);font-weight:700}.small{font-size:13px}.category-badge{display:inline-block;background:var(--soft);color:var(--teal);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:800}
-@media(max-width:560px){.shell{padding:17px 14px 28px}.grid{grid-template-columns:1fr}.nav{justify-content:space-around}.nav button{padding:9px 8px}.hero{border-radius:19px}.card{padding:16px}}
-</style></head>
-<body><main class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">N</span>Noillirk</div><span class="chip" id="bestBadge">Best 0 / 7</span></header>
-<section class="screen active" id="home" aria-labelledby="homeTitle">
-<div class="hero"><div class="eyebrow">Seven questions · 20 seconds each</div><h1 id="homeTitle">A quick round of trivia.</h1><p>Pick a category or mix them all. Answer before the timer ends and build your personal best.</p>
-<div class="field"><label for="category">Choose a category</label><select id="category"></select></div><div class="row"><button class="btn primary" id="startGame">Start round</button><span class="muted small" id="welcome"></span></div></div>
-<div class="grid"><article class="card"><div class="eyebrow">Your record</div><div class="stat" id="bestHome">0 / 7</div><div class="muted small">Best round score on this device</div></article><article class="card"><div class="eyebrow">Rounds played</div><div class="stat" id="gamesHome">0</div><div class="muted small">Your stats stay on this device</div></article></div>
-<p class="muted small">Noillirk is an independent trivia game. Questions are for entertainment and are not official exam or educational material.</p>
-</section>
-<section class="screen" id="game" aria-labelledby="question">
-<div class="game-head"><strong id="roundLabel">Question 1 of 7</strong><span class="timer" id="timer" aria-live="polite">20s</span></div>
-<div class="bar" aria-label="Round progress"><span id="progress"></span></div><p class="small muted" id="questionCategory"></p><h2 class="question" id="question" tabindex="-1"></h2>
-<div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><button class="btn primary" id="next" hidden>Next question</button>
-</section>
-<section class="screen" id="result" aria-labelledby="resultTitle"><div class="card"><div class="eyebrow">Round complete</div><h1 id="resultTitle">Your score</h1><div class="stat" id="finalScore">0 / 7</div><p class="muted" id="resultMessage"></p><div class="row"><button class="btn primary" id="again">Play again</button><button class="btn" data-screen="home">Choose another category</button></div></div></section>
-<section class="screen" id="profile" aria-labelledby="profileTitle"><div class="eyebrow">Your player profile</div><h1 id="profileTitle">Profile</h1><p class="muted">A nickname is optional. It stays in this browser and is never uploaded.</p><form class="card" id="profileForm"><div class="field"><label for="nickname">Nickname</label><input id="nickname" maxlength="30" autocomplete="nickname" placeholder="Choose a nickname"></div><button class="btn primary">Save profile</button><p class="small" id="profileSaved" aria-live="polite"></p></form></section>
-<section class="screen" id="stats" aria-labelledby="statsTitle"><div class="eyebrow">Saved on this device</div><h1 id="statsTitle">Your stats</h1><div class="grid"><article class="card"><div class="eyebrow">Best score</div><div class="stat" id="bestStats">0 / 7</div></article><article class="card"><div class="eyebrow">Games played</div><div class="stat" id="gamesStats">0</div></article></div><div class="card"><h2>Category records</h2><div id="categoryStats" class="muted">Play a round to start your records.</div></div></section>
-<section class="screen" id="more" aria-labelledby="moreTitle"><div class="eyebrow">Help and information</div><h1 id="moreTitle">More</h1><div class="card"><h2>Support</h2><p class="muted">Questions or feedback?</p><div class="links"><a href="./support.html">Support page</a><a href="mailto:marksheininwork@gmail.com">Email support</a></div></div><div class="card"><h2>Policies</h2><div class="links"><a href="./terms.html">Terms</a><a href="./privacy.html">Privacy</a></div></div><div class="card"><h2>Local data</h2><p class="muted">Clear your nickname and saved scores from this device.</p><button class="btn" id="resetData" type="button">Reset local data</button><p class="small" id="resetSaved" aria-live="polite"></p></div></section>
-</main>
-<nav class="nav" aria-label="Main navigation"><button data-screen="home" aria-current="page">Home</button><button data-screen="stats">Stats</button><button data-screen="profile">Profile</button><button data-screen="more">More</button></nav>
-<script type="module" src="./game.mjs?v=2026-11-27-focus"></script></body></html>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Noillirk</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #111;
+      font: 500 1.5rem/1.4 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { padding: 2rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main><h1>Welcome Mark</h1></main>
+</body>
+</html>
